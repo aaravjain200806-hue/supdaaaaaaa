@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #020617;
+    --bg-card: #080c18;
+    --border-glow: rgba(56, 189, 248, 0.25);
+    --solar-orange: #f97316;
+    --solar-gold: #fbbf24;
+    --stellar-violet: #7c3aed;
+    --cyan-glow: #38bdf8;
+    --lunar-silver: #e2e8f0;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: #f3f4f6;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Glassmorphic Floating Panel Containers */
+.glass-panel {
+  background: rgba(8, 12, 24, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-hover {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.2), 0 12px 36px -10px rgba(0, 0, 0, 0.85);
+  transform: translateY(-4px);
+}
+
+/* Solar Flare Button Effect */
+.btn-solar {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #7c3aed 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-solar::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 55%
+  );
+  transform: rotate(30deg);
+  transition: transform 0.8s ease;
+}
+
+.btn-solar:hover::before {
+  transform: rotate(30deg) translate(50%, 50%);
+}
+
+.btn-solar:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 45px rgba(249, 115, 22, 0.75), 0 0 20px rgba(124, 58, 237, 0.5);
+}
+
+/* Click Shockwave Feedback Effect */
+.btn-solar:active, .btn-lunar:active {
+  transform: scale(0.96);
+}
+
+/* Lunar Frosted Glass Button Effect */
+.btn-lunar {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e2e8f0;
+  border: 1px solid rgba(226, 232, 240, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-lunar:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Antigravity floating animation keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.6deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 7s ease-in-out 2s infinite;
+}
+
+/* Slow spin for orbital ring graphics */
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Text Gradients */
+.text-gradient-solar {
+  background: linear-gradient(135deg, #f97316 0%, #fbbf24 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cosmic {
+  background: linear-gradient(135deg, #38bdf8 0%, #a855f7 50%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================
+ * WHITE HOLE INTRO ANIMATION KEYFRAMES
+ * ========================================== */
+
+@keyframes whiteHoleExpand {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(60);
+    opacity: 0.1;
+  }
+}
+
+@keyframes whiteHoleRayGrow {
+  0% {
+    height: 0px;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+@keyframes whiteHoleRaysSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes whiteHoleRingExpand {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(40);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+ * STARFIELD TWINKLE KEYFRAMES
+ * ========================================== */
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+ * BLACK HOLE ACCRETION DISK ROTATION
+ * ========================================== */
+
+@keyframes accretionSpin {
+  0% {
+    transform: perspective(400px) rotateX(65deg) rotate(0deg);
+  }
+  100% {
+    transform: perspective(400px) rotateX(65deg) rotate(360deg);
+  }
+}
+
+@keyframes blackHolePulse {
+  0%, 100% {
+    box-shadow: 0 0 40px 10px rgba(124, 58, 237, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 80px 25px rgba(124, 58, 237, 0.4);
+  }
+}
+
+/* ==========================================
+ * ACCESSIBILITY: REDUCED MOTION GLOBAL BLOCK
+ * Disables ALL custom animations & transitions.
+ * JS-side particle/flare effects are also
+ * short-circuited in their respective components.
+ * ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-float,
+  .animate-float-delayed,
+  .animate-spin-slow,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
